@@ -1041,7 +1041,7 @@ subst(int nth)
 static void
 docmd(void)
 {
-	char cmd;
+	signed char cmd;
 	int rep = 0, c, line3, num, trunc;
 
 repeat:
