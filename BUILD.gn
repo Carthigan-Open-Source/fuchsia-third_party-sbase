@@ -83,13 +83,13 @@ group("sbase") {
     ":tee",
     ":test",
     ":tftp",
-    ":time",
+    # ":time",
     ":touch",
     ":tr",
     ":true",
     ":tsort",
     ":tty",
-    ":uname",
+    # ":uname",
     ":unexpand",
     ":uniq",
     ":unlink",
@@ -208,13 +208,13 @@ sbase_util("tar") {}
 sbase_util("tee") {}
 sbase_util("test") {}
 sbase_util("tftp") {}
-sbase_util("time") {}
+# sbase_util("time") {}
 sbase_util("touch") {}
 sbase_util("tr") {}
 sbase_util("true") {}
 sbase_util("tsort") {}
 sbase_util("tty") {}
-sbase_util("uname") {}
+# sbase_util("uname") {}
 sbase_util("unexpand") {}
 sbase_util("uniq") {}
 sbase_util("unlink") {}
