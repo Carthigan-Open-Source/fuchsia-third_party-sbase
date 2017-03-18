@@ -126,7 +126,7 @@ template("sbase_util") {
       "libutf",
     ]
 
-     configs += [
+    configs += [
       ":sbase_config",
     ]
   }
@@ -224,6 +224,24 @@ sbase_util("uuencode") {}
 sbase_util("wc") {}
 sbase_util("which") {}
 sbase_util("whoami") {}
-sbase_util("xargs") {}
 sbase_util("xinstall") {}
 sbase_util("yes") {}
+
+executable("xargs") {
+  sources = [
+    "xargs.c",
+  ]
+
+  deps = [
+    "libutil",
+    "libutf",
+  ]
+
+  libs = [
+    "launchpad",
+  ]
+
+  configs += [
+    ":sbase_config",
+  ]
+}
