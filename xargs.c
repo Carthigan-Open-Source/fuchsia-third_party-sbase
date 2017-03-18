@@ -19,7 +19,6 @@ static int eatspace(void);
 static int parsequote(int);
 static int parseescape(void);
 static char *poparg(void);
-static void waitchld(void);
 static void spawn(void);
 
 static size_t argbsz;
