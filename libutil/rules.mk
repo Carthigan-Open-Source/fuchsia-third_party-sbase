@@ -45,7 +45,7 @@ MODULE_SRCS += \
     $(LOCAL_DIR)/strtonum.c \
     $(LOCAL_DIR)/unescape.c \
 
-MODULE_LIBS += ulib/c
+MODULE_LIBS += system/ulib/c
 
 MODULE_CFLAGS := \
     -Wno-sign-compare -Wno-maybe-uninitialized \

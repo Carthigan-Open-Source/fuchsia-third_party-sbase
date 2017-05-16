@@ -107,7 +107,7 @@ SBASE_PROGRAMS := \
     xinstall \
     yes \
 
-THIRD_PARTY_SBASE_LIBS := ulib/mxio ulib/c
+THIRD_PARTY_SBASE_LIBS := system/ulib/mxio system/ulib/c
 
 THIRD_PARTY_SBASE_CFLAGS := \
     -Wno-sign-compare \
@@ -118,11 +118,11 @@ THIRD_PARTY_SBASE_CFLAGS := \
     -Wno-type-limits
 
 define make-sbase-program
-$(eval MODULE := $(THIRD_PARTY_SBASE_DIR)-$(1))\
+$(eval MODULE := $(THIRD_PARTY_SBASE_DIR).$(1))\
 $(eval MODULE_NAME := $(1))\
 $(eval MODULE_TYPE := userapp)\
 $(eval MODULE_SRCS += $(THIRD_PARTY_SBASE_DIR)/$(1).c)\
-$(eval MODULE_STATIC_LIBS := uapp/sbase/libutil uapp/sbase/libutf)\
+$(eval MODULE_STATIC_LIBS := $(THIRD_PARTY_SBASE_DIR)/libutil $(THIRD_PARTY_SBASE_DIR)/libutf)\
 $(eval MODULE_LIBS := $(THIRD_PARTY_SBASE_LIBS))\
 $(eval MODULE_CFLAGS := $(THIRD_PARTY_SBASE_CFLAGS))\
 $(eval include make/module.mk)
@@ -130,6 +130,6 @@ endef
 
 $(foreach pgm,$(SBASE_PROGRAMS),$(call make-sbase-program,$(pgm)))
 
-THIRD_PARTY_SBASE_LIBS := ulib/launchpad ulib/magenta ulib/mxio ulib/c
+THIRD_PARTY_SBASE_LIBS := system/ulib/launchpad system/ulib/magenta system/ulib/mxio system/ulib/c
 
 $(call make-sbase-program,xargs)

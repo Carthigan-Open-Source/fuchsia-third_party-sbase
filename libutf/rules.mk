@@ -30,6 +30,6 @@ MODULE_SRCS += \
     $(LOCAL_DIR)/utf.c \
     $(LOCAL_DIR)/utftorunestr.c \
 
-MODULE_LIBS += ulib/c
+MODULE_LIBS += system/ulib/c
 
 include make/module.mk
