@@ -150,14 +150,14 @@ launch_and_wait(const char* fn, char* const argv[])
 
 	launchpad_t* lp;
 	launchpad_create(0, fn, &lp);
-	int nofile = (launchpad_load_from_file(lp, fn) != NO_ERROR);
+	int nofile = (launchpad_load_from_file(lp, fn) != MX_OK);
 	launchpad_set_args(lp, argc, (void*) argv);
 	launchpad_clone(lp, LP_CLONE_ALL);
 
 	mx_handle_t proc;
 	mx_status_t status = launchpad_go(lp, &proc, NULL);
 
-	if (status == NO_ERROR) {
+	if (status == MX_OK) {
 		mx_object_wait_one(proc, MX_PROCESS_TERMINATED, MX_TIME_INFINITE, NULL);
 	} else {
 		errno = nofile ? ENOENT : EIO;
