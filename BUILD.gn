@@ -338,7 +338,7 @@ executable("xargs") {
 
   libs = [
     "launchpad",
-    "magenta",
+    "zircon",
   ]
 
   configs += [ ":sbase_config" ]

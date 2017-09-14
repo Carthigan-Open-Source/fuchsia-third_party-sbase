@@ -138,7 +138,7 @@ out:
 
 #ifdef __Fuchsia__
 #include <launchpad/launchpad.h>
-#include <magenta/syscalls.h>
+#include <zircon/syscalls.h>
 
 static void
 launch_and_wait(const char* fn, char* const argv[])
@@ -150,15 +150,15 @@ launch_and_wait(const char* fn, char* const argv[])
 
 	launchpad_t* lp;
 	launchpad_create(0, fn, &lp);
-	int nofile = (launchpad_load_from_file(lp, fn) != MX_OK);
+	int nofile = (launchpad_load_from_file(lp, fn) != ZX_OK);
 	launchpad_set_args(lp, argc, (void*) argv);
 	launchpad_clone(lp, LP_CLONE_ALL);
 
-	mx_handle_t proc;
-	mx_status_t status = launchpad_go(lp, &proc, NULL);
+	zx_handle_t proc;
+	zx_status_t status = launchpad_go(lp, &proc, NULL);
 
-	if (status == MX_OK) {
-		mx_object_wait_one(proc, MX_PROCESS_TERMINATED, MX_TIME_INFINITE, NULL);
+	if (status == ZX_OK) {
+		zx_object_wait_one(proc, ZX_PROCESS_TERMINATED, ZX_TIME_INFINITE, NULL);
 	} else {
 		errno = nofile ? ENOENT : EIO;
 		weprintf("execvp %s:", *cmd);
