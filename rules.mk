@@ -121,6 +121,7 @@ define make-sbase-program
 $(eval MODULE := $(THIRD_PARTY_SBASE_DIR).$(1))\
 $(eval MODULE_NAME := $(1))\
 $(eval MODULE_TYPE := userapp)\
+$(eval MODULE_GROUP := misc)\
 $(eval MODULE_SRCS += $(THIRD_PARTY_SBASE_DIR)/$(1).c)\
 $(eval MODULE_STATIC_LIBS := $(THIRD_PARTY_SBASE_DIR)/libutil $(THIRD_PARTY_SBASE_DIR)/libutf)\
 $(eval MODULE_LIBS := $(THIRD_PARTY_SBASE_LIBS))\
