@@ -347,6 +347,8 @@ import("//packages/package.gni")
 
 package("sbase") {
   testonly = true
+  system_image = true
+
   deps = [
     ":all",
   ]
