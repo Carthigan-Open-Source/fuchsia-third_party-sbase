@@ -343,7 +343,7 @@ executable("xargs") {
 
   configs += [ ":sbase_config" ]
 }
-import("//packages/package.gni")
+import("//build/package.gni")
 
 package("sbase") {
   testonly = true
