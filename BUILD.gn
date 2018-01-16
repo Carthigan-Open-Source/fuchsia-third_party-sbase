@@ -19,7 +19,7 @@ group("all") {
     ":cols",
     ":comm",
     ":cp",
-    ":cron",
+    # ":cron",
     ":cut",
     ":date",
     ":dirname",
@@ -163,8 +163,7 @@ sbase_util("comm") {
 }
 sbase_util("cp") {
 }
-sbase_util("cron") {
-}
+# sbase_util("cron") {}
 sbase_util("cut") {
 }
 sbase_util("date") {
@@ -384,10 +383,6 @@ package("sbase") {
 
     {
       name = "cp"
-    },
-
-    {
-      name = "cron"
     },
 
     {
