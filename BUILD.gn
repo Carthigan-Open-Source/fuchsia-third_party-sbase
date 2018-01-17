@@ -333,10 +333,10 @@ executable("xargs") {
   deps = [
     "libutf",
     "libutil",
+    "//zircon/public/lib/launchpad",
   ]
 
   libs = [
-    "launchpad",
     "zircon",
   ]
 
