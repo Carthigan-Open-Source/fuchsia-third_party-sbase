@@ -134,6 +134,7 @@ template("sbase_util") {
     ]
 
     deps = [
+      "//zircon/public/lib/fdio",
       "libutf",
       "libutil",
     ]
