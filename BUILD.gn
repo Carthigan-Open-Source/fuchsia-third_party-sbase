@@ -347,7 +347,7 @@ import("//build/package.gni")
 
 package("sbase") {
   testonly = true
-  system_image = true
+  deprecated_system_image = true
 
   deps = [
     ":all",
