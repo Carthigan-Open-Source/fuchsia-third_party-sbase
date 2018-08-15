@@ -87,7 +87,6 @@ The following tools are implemented:
 0=*|o uuencode        .
 0#*|o wc              .
 0=*|x which           .
-0=*|x whoami          .
 0=*|o xargs           (-p)
 0=*|x yes             .
 
@@ -114,6 +113,7 @@ Not implemented for Fuchsia
 0=*|x setsid          .
 0=*|o time            .
 0=*|o uname           .
+0=*|x whoami          .
 
 
 

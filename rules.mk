@@ -26,6 +26,7 @@ SBASE_NOT_USEFUL := \
     nohup \
     renice \
     setsid \
+    whoami \
 
 SBASE_PROGRAMS := \
     basename \
@@ -103,7 +104,6 @@ SBASE_PROGRAMS := \
     uuencode \
     wc \
     which \
-    whoami \
     xinstall \
     yes \
 
