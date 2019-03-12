@@ -145,21 +145,3 @@ foreach(bin, sbase_binaries) {
     ]
   }
 }
-
-# package sbase is deprecated, users should over time migrate to using the above packages instead.
-package("sbase") {
-  testonly = true
-  deprecated_system_image = true
-
-  deps = []
-  binaries = []
-
-  foreach(bin, sbase_binaries) {
-    deps += [ ":${bin}_bin" ]
-    binaries += [
-      {
-        name = bin
-      },
-    ]
-  }
-}
