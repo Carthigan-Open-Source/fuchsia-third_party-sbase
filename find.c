@@ -873,6 +873,7 @@ parse(int argc, char **argv)
 		*out++ = (struct tok){ .u.pinfo = find_primary("-print"), .type = PRIM };
 	if (gflags.print == 2)
 		*out++ = and;
+	stack = ereallocarray(stack, argc + gflags.print, sizeof(*stack));
 
 	out->type = END;
 
