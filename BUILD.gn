@@ -55,7 +55,7 @@ foreach(bin, sbase_binaries) {
   }
 
   fuchsia_package("${bin}_pkg") {
-    visibility = [ "//bundles/assembly:*" ]
+    visibility = [ "//bundles/assembly/*" ]
     package_name = bin
     deps = [ ":${bin}_bin" ]
   }
