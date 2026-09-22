@@ -17,6 +17,7 @@ group("bins") {
 }
 
 config("sbase_config") {
+  configs = [ "//build/config:Wno-unused-but-set-global" ]
   cflags = [
     "-Wno-implicit-fallthrough",
     "-Wno-missing-field-initializers",
