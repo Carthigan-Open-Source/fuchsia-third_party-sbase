@@ -1,0 +1,9 @@
+# Copyright 2023 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# import 'sbase_binaries' from a file that we can share with Bazel.
+#
+# Yes, this works. Because the Bazel file in question is using a syntax that also parses as GN, we
+# can do this.
+import("binaries.bzl")
