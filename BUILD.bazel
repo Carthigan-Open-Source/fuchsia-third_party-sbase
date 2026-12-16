@@ -2,3 +2,113 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+# The definitions in BUILD.gn use `foreach(bin, sbase_binaries)`, which is not
+# supported by bazel2gn. Keep BUILD.bazel and BUILD.gn manually synchronized.
+
+load("//build/bazel/rules/cc:fx_cc_binary.bzl", "fx_cc_binary")
+load("//build/bazel/rules/cc:fx_cc_library.bzl", "fx_cc_library")
+load("//build/bazel/rules/packages:fx_package.bzl", "fx_package")
+load(
+    "//build/bazel/rules/packages:fx_packaged_binary.bzl",
+    "fx_packaged_binary",
+)
+load(":binaries.bzl", "sbase_binaries")
+
+package(default_applicable_licenses = ["//:license"])
+
+# Exposed separately so //zircon/third_party/uapp/fsck-msdosfs (whose
+# sys/queue.h includes "third_party/sbase/queue.h" without an explicit GN dep)
+# can depend on queue.h in Bazel without pulling in internal sbase headers.
+fx_cc_library(
+    name = "queue_headers",
+    hdrs = ["queue.h"],
+    visibility = [
+        "//third_party/sbase:__subpackages__",
+        "//zircon/third_party/uapp/fsck-msdosfs:__pkg__",
+    ],
+)
+
+fx_cc_library(
+    name = "headers",
+    hdrs = [
+        "arg.h",
+        "compat.h",
+        "crypt.h",
+        "fs.h",
+        "md5.h",
+        "sha1.h",
+        "sha224.h",
+        "sha256.h",
+        "sha384.h",
+        "sha512.h",
+        "sha512-224.h",
+        "sha512-256.h",
+        "text.h",
+        "utf.h",
+        "util.h",
+    ],
+    visibility = ["//third_party/sbase:__subpackages__"],
+    deps = [":queue_headers"],
+)
+
+# LINT.IfChange
+[
+    fx_cc_binary(
+        name = "%s_bin" % bin,
+        srcs = ["%s.c" % bin],
+        copts = [
+            "-Wno-conversion",
+            "-Wno-implicit-fallthrough",
+            "-Wno-missing-field-initializers",
+            "-Wno-sign-compare",
+            "-Wno-sometimes-uninitialized",
+            "-Wno-strict-prototypes",
+            "-Wno-tautological-constant-out-of-range-compare",
+            "-Wno-unused-but-set-global",
+            "-Wno-write-strings",
+        ],
+        # Depends on Fuchsia-only //sdk/lib/fdio and //src/zircon/lib/zircon
+        # (xargs.c includes unguarded <lib/fdio/spawn.h> and <zircon/syscalls.h>).
+        target_compatible_with = ["@platforms//os:fuchsia"],
+        visibility = [
+            "//src/connectivity/network/tests/socket:__pkg__",
+            "//src/lib/zxdump:__pkg__",
+        ] if bin == "cat" else None,
+        deps = [
+            ":headers",
+            "//sdk/lib/fdio",
+            "//src/zircon/lib/zircon",
+            "//third_party/sbase/libutf",
+            "//third_party/sbase/libutil",
+        ],
+    )
+    for bin in sbase_binaries
+]
+
+[
+    fx_packaged_binary(
+        name = "%s_packaged" % bin,
+        binary = ":%s_bin" % bin,
+        binary_name = bin,
+        visibility = [
+            "//src/connectivity/network/tests/socket:__pkg__",
+            "//src/lib/zxdump:__pkg__",
+            "//src/sys/tools/debug-dash-launcher:__pkg__",
+        ] if bin == "cat" else [
+            "//src/sys/tools/debug-dash-launcher:__pkg__",
+        ],
+    )
+    for bin in sbase_binaries
+]
+
+[
+    fx_package(
+        name = "%s_pkg" % bin,
+        package_name = bin,
+        package_repository_name = "fuchsia.com",
+        resources = [":%s_packaged" % bin],
+        visibility = ["//bundles/assembly:__subpackages__"],
+    )
+    for bin in sbase_binaries
+]
+# LINT.ThenChange(BUILD.gn)

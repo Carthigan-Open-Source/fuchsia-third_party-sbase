@@ -1,0 +1,42 @@
+# Copyright 2026 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+load("//build/bazel/rules/cc:fx_cc_library.bzl", "fx_cc_library")
+
+package(default_applicable_licenses = ["//:license"])
+
+fx_cc_library(
+    name = "libutf",
+    srcs = [
+        "fgetrune.c",
+        "fputrune.c",
+        "isalnumrune.c",
+        "isalpharune.c",
+        "isblankrune.c",
+        "iscntrlrune.c",
+        "isdigitrune.c",
+        "isgraphrune.c",
+        "isprintrune.c",
+        "ispunctrune.c",
+        "isspacerune.c",
+        "istitlerune.c",
+        "isxdigitrune.c",
+        "lowerrune.c",
+        "rune.c",
+        "runetype.c",
+        "runetype.h",
+        "upperrune.c",
+        "utf.c",
+        "utftorunestr.c",
+    ],
+    # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
+    # GN inherits -Wno-conversion from public_configs = [":no-warnings"].
+    copts = ["-Wno-conversion"],  # @bazel2gn:skip
+    # Bazel sandbox requires explicit header dependency for `#include "../utf.h"`.
+    # Omitted in GN because //third_party/sbase/BUILD.gn cannot use bazel2gn
+    # and does not declare a :headers target.
+    implementation_deps = ["//third_party/sbase:headers"],  # @bazel2gn:skip
+    public_configs = [":no-warnings"],
+    visibility = ["//third_party/sbase:__pkg__"],
+)

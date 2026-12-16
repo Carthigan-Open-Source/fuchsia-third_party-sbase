@@ -1,0 +1,71 @@
+# Copyright 2026 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+load("@fuchsia_rules_common//build_flags:build_flags.bzl", "build_flags")
+load("//build/bazel/rules/cc:fx_cc_library.bzl", "fx_cc_library")
+
+package(default_applicable_licenses = ["//:license"])
+
+# LINT.IfChange(libutil_config)
+# build_flags() definitions are hand-ported rather than synced by bazel2gn.
+# @bazel2gn:skip
+build_flags(
+    name = "libutil_config",
+    # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
+    cflags = [
+        "-Wno-constant-conversion",
+        "-Wno-conversion",
+        "-Wno-implicit-fallthrough",
+        "-Wno-sign-compare",
+        "-Wno-write-strings",
+    ],
+)
+# LINT.ThenChange(BUILD.gn:libutil_config)
+
+fx_cc_library(
+    name = "libutil",
+    srcs = [
+        "concat.c",
+        "cp.c",
+        "crypt.c",
+        "ealloc.c",
+        "enmasse.c",
+        "eprintf.c",
+        "eregcomp.c",
+        "estrtod.c",
+        "fnck.c",
+        "fshut.c",
+        "getlines.c",
+        "human.c",
+        "linecmp.c",
+        "md5.c",
+        "memmem.c",
+        "mkdirp.c",
+        "mode.c",
+        "parseoffset.c",
+        "putword.c",
+        "reallocarray.c",
+        "recurse.c",
+        "rm.c",
+        "sha1.c",
+        "sha224.c",
+        "sha256.c",
+        "sha384.c",
+        "sha512.c",
+        "sha512-224.c",
+        "sha512-256.c",
+        "strcasestr.c",
+        "strlcat.c",
+        "strlcpy.c",
+        "strsep.c",
+        "strtonum.c",
+        "unescape.c",
+    ],
+    build_flags = [":libutil_config"],
+    # Bazel sandbox requires explicit header dependency for `#include "../util.h"`, etc.
+    # Omitted in GN because //third_party/sbase/BUILD.gn cannot use bazel2gn
+    # and does not declare a :headers target.
+    implementation_deps = ["//third_party/sbase:headers"],  # @bazel2gn:skip
+    visibility = ["//third_party/sbase:__pkg__"],
+)
